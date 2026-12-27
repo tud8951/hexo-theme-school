@@ -661,6 +661,6 @@ layout: page
 
 ## 许可
 
-- 原主题样式与素材（`style.css`、Fontello 图标字体、Bootstrap、Owl Carousel 等）版权归原作者所有；本主题仅为纪念站点迁移用途整理。
-- 本仓库未附带独立 `LICENSE` 文件，也未另行声明开源许可；如需复用代码、样式、字体或图片，请先确认原主题与素材的授权。
-- 若相关素材或内容涉及侵权，请通过站点公告中的联系方式告知，我们会及时处理。
+- 本主题自有代码采用 [MIT License](./LICENSE)，可自由使用、修改与分发。
+- 随附的第三方库与素材（Bootstrap、animate.css、Owl Carousel、jQuery、Fontello 图标字体等）版权归各自原作者所有，仍按其原始许可（多为 MIT）使用；`source/css/style.css` 等移植样式未附明确许可声明，商业化或再分发前请先核实授权。
+- 若相关素材或内容涉及侵权，请通过仓库 Issue 告知，我们会及时处理。
