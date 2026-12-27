@@ -1,0 +1,42 @@
+<%
+  var sliderCfg = theme.slider || {};
+  var excluded = Array.isArray(theme.home_exclude_categories) ? theme.home_exclude_categories : ['人物'];
+  var items = [];
+  if (sliderCfg.items && sliderCfg.items.length) {
+    items = sliderCfg.items;
+  } else {
+    site.posts.filter(function(p){
+      return !p.categories.some(function(category){ return excluded.indexOf(category.name) !== -1; });
+    }).sort('-date').limit(4).each(function(p){
+      var img = post_image(p);
+      if (!img) return;
+      items.push({
+        image: img,
+        category: (p.categories && p.categories.length) ? p.categories.first().name : '',
+        title: p.title,
+        url: url_for(p.path)
+      });
+    });
+  }
+%>
+<% if (sliderCfg.enable !== false && items.length) { %>
+<div class="top-content">
+    <div class="container">
+        <div class="row">
+            <div class="owl-carousel top-slide-two">
+                <% items.forEach(function(item){ %>
+                <div class="item" style="background: url('<%= url_for(item.image) %>'); background-repeat: no-repeat; background-size: cover; background-position: center top;">
+                    <div class="slider-content">
+                        <div class="slider-content-item">
+                            <div class="slider-cat clearfix"><%= item.category %></div>
+                            <h2><a class="read-slider" href="<%= url_for(item.url) %>" title="<%= item.title %>"><%= item.title %></a></h2>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+            <%- partial('_partial/hot-articles') %>
+        </div>
+    </div>
+</div>
+<% } %>

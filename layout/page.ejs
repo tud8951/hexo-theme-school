@@ -1,0 +1,20 @@
+<%- partial('_partial/head', { body_class: 'page-template-default page off-canvas-nav-left' }) %>
+
+    <div class="container">
+        <div class="row">
+            <div class="article col-xs-12 col-sm-8 col-md-8">
+                <div class="post page">
+                    <div class="post-title">
+                        <h1 class="title"><%= page.title %></h1>
+                    </div>
+                    <div class="post-content">
+                        <%- page.content %>
+                    </div>
+                </div>
+                <div class="clear"></div>
+            </div>
+            <%- partial('_partial/sidebar') %>
+        </div>
+    </div>
+
+<%- partial('_partial/footer') %>

@@ -1,0 +1,261 @@
+/*!
+ * School Theme - optimize.css
+ * 在 style.css 之后加载，用于 UI 性能优化与少量交互补充。
+ * 保持与原主题一致的视觉，仅做渲染/交互层面的增强。
+ */
+
+/* ---------- 顶部导航自动隐藏（配合 app.js） ---------- */
+#header.navbar-fixed-top {
+    -webkit-transition: -webkit-transform .35s ease, transform .35s ease;
+    transition: -webkit-transform .35s ease, transform .35s ease;
+    will-change: transform;
+}
+
+#header.navbar-hidden {
+    -webkit-transform: translate3d(0, -100%, 0);
+    transform: translate3d(0, -100%, 0);
+}
+
+/* ---------- 移动端二级菜单展开 ---------- */
+.navbar-nav li.menu-item-has-children .sub-menu.opened {
+    display: block;
+}
+
+/* ---------- 回到顶部按钮定位 ---------- */
+.to-top {
+    position: fixed;
+    right: 38px;
+    bottom: 38px;
+    -webkit-transition: opacity .3s ease;
+    transition: opacity .3s ease;
+}
+
+@media (max-width: 767px) {
+    .to-top {
+        right: 18px;
+        bottom: 18px;
+    }
+}
+
+/* ---------- 侧边栏吸顶（替代 stick_in_parent） ---------- */
+.sidebar {
+    -webkit-align-self: flex-start;
+    align-self: flex-start;
+}
+
+.sidebar .widget:last-child {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 95px;
+}
+
+/* ---------- 图片渲染优化 ---------- */
+img {
+    image-rendering: -webkit-optimize-contrast;
+}
+
+img[loading="lazy"] {
+    content-visibility: auto;
+}
+
+/* 侧向旋转缩略图依赖绝对定位 + height:auto，不能参与 content-visibility 延迟渲染，否则高度会塌陷为 0 */
+.thumbnail .thumb-span.rw-thumb-sideways img.thumb {
+    content-visibility: visible;
+}
+
+/* ---------- 列表项按需渲染，降低长列表首屏开销 ---------- */
+.ajax-load-con {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 420px;
+}
+
+/* ---------- 画质与滚动性能 ---------- */
+html {
+    scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        transition-duration: .001ms !important;
+    }
+
+    .ajax-load-con {
+        content-visibility: visible;
+    }
+}
+
+/* ---------- 文章打赏弹窗 ---------- */
+#wechat-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, .55);
+    -webkit-box-align: center;
+    align-items: center;
+    justify-content: center;
+}
+
+#wechat-modal.is-open {
+    display: -webkit-flex;
+    display: flex;
+}
+
+#wechat-modal .modal-content {
+    position: relative;
+    width: 300px;
+    max-width: 86%;
+    padding: 26px 22px 20px;
+    background: #fff;
+    border-radius: 12px;
+    text-align: center;
+    -webkit-box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .25);
+}
+
+#wechat-modal .modal-content img {
+    display: block;
+    width: 200px;
+    height: 200px;
+    margin: 14px auto;
+    object-fit: cover;
+}
+
+#wechat-modal .reward-title {
+    font-size: 15px;
+    color: #333;
+}
+
+#wechat-modal .reward-tips {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #999;
+}
+
+#wechat-modal .close-btn {
+    position: absolute;
+    top: 6px;
+    right: 12px;
+    font-size: 24px;
+    line-height: 1;
+    color: #999;
+    cursor: pointer;
+}
+
+#wechat-modal .close-btn:hover {
+    color: #333;
+}
+
+/* ---------- 文章分页（Hexo 原生分页） ---------- */
+.navigation.pagination {
+    padding: 20px 0 30px;
+}
+
+.navigation.pagination .space {
+    padding: 10px 6px;
+    color: #B5B5B5;
+}
+
+/* ---------- 顶部汉堡按钮 & 移动端抽屉菜单 ---------- */
+/* 汉堡按钮仅在窄屏（≤991px、桌面导航隐藏后）显示，避免与 Logo 重叠 */
+#header .burger-menu {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    /* 按钮：垂直居中于顶栏左侧，重置原主题遗留的尺寸/内边距 */
+    #header .burger-menu {
+        display: block;
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        width: auto;
+        height: auto;
+        padding: 12px 10px;
+        margin: 0;
+        line-height: 0;
+        border: 0;
+        background-color: transparent;
+        z-index: 20;
+        -webkit-transform: translateY(-50%);
+        transform: translateY(-50%);
+    }
+
+    /* 三条杠：等宽、间距一致 */
+    #header .burger-menu .icon-bar {
+        width: 22px;
+        height: 2px;
+        border-radius: 1px;
+        background-color: #282828;
+    }
+
+    #header .burger-menu .icon-bar + .icon-bar {
+        margin-top: 4px;
+    }
+}
+
+/* ---------- 抽屉菜单（不限定视口宽度：任何宽度下都保持竖排） ---------- */
+/* Bootstrap 在 ≥768px 会给 .navbar-nav>li 加 float:left，会把抽屉挤成两列 → 统一重置 */
+.navbar-collapse .navbar-nav > li {
+    float: none;
+    display: block;
+    width: auto;
+}
+
+/* 抽屉内的文字项：去掉为旧图标预留的 70px 缩进，左对齐更整齐 */
+.navbar-collapse .navbar-nav li > a {
+    padding-left: 24px;
+    padding-right: 44px;
+}
+
+.navbar-collapse .navbar-nav li.menu-item-has-children .sub-menu li a {
+    padding-left: 44px;
+}
+
+/* 二级菜单点击层：必须贴合整行顶部，否则会下移一行导致「关于」点不开 */
+.navbar-collapse .navbar-nav li.menu-item-has-children span.toggle-submenu {
+    top: 0;
+}
+
+/* ---------- 搜索页结果高亮（可选） ---------- */
+#search-result-list .wait-tips {
+    text-align: center;
+    color: #999;
+    padding: 40px 0;
+}
+
+/* ---------- 超窄屏顶栏：为文字 Logo 与主题切换/搜索按钮留出空间 ---------- */
+@media screen and (max-width: 359px) {
+    #header .logo a {
+        font-size: 17px;
+        letter-spacing: 0;
+    }
+
+    #header .right-nav {
+        right: 6px;
+    }
+
+    #header .js-toggle-search {
+        width: 44px;
+    }
+}
+
+@media print {
+    #header,
+    .sidebar,
+    #footer,
+    .to-top,
+    .search-form {
+        display: none !important;
+    }
+}

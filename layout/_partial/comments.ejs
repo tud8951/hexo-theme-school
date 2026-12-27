@@ -1,0 +1,33 @@
+<%
+  var c = theme.comments || {};
+%>
+<% if (c.type === 'giscus' && c.giscus && c.giscus.repo) { %>
+<div class="post-comments" id="comments">
+    <script src="https://giscus.app/client.js"
+        data-repo="<%= c.giscus.repo %>"
+        data-repo-id="<%= c.giscus.repo_id %>"
+        data-category="<%= c.giscus.category %>"
+        data-category-id="<%= c.giscus.category_id %>"
+        data-mapping="<%= c.giscus.mapping || 'pathname' %>"
+        data-theme="<%= c.giscus.theme || 'light' %>"
+        data-lang="zh-CN"
+        crossorigin="anonymous"
+        async>
+    </script>
+</div>
+<% } else if (c.type === 'valine' && c.valine && c.valine.app_id) { %>
+<div class="post-comments" id="comments">
+    <div id="vcomments"></div>
+    <script src="//unpkg.com/valine/dist/Valine.min.js"></script>
+    <script>
+        new Valine({
+            el: '#vcomments',
+            appId: '<%= c.valine.app_id %>',
+            appKey: '<%= c.valine.app_key %>',
+            serverURL: '<%= c.valine.server_url %>',
+            placeholder: '留下你的足迹...',
+            path: window.location.pathname
+        });
+    </script>
+</div>
+<% } %>

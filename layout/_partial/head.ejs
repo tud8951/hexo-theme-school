@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="<%= config.language || 'zh-CN' %>">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
+    <%
+      // 站点根配置优先；未设置站点 subtitle 时回退到主题配置
+      var siteSubtitle = config.subtitle || theme.subtitle || '';
+    %>
+    <title><%= page.title ? (page.title + ' - ' + config.title) : (config.title + (siteSubtitle ? '-' + siteSubtitle : '')) %></title>
+    <meta name="description" content="<%= page.description || config.description || '' %>">
+    <meta name="keywords" content="<%= page.keywords || config.keywords || '' %>">
+    <% if (config.author) { %><meta name="author" content="<%= config.author %>"><% } %>
+    <link rel="icon" href="<%= url_for(theme.favicon || '/img/favicon.ico') %>">
+
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('school-theme'); } catch (e) { /* 忽略存储不可用 */ }
+            var theme = (saved === 'dark' || saved === 'light')
+                ? saved
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <%# 预加载图标字体，避免 FOIT %>
+    <link rel="preload" href="<%= url_for('/font/fontello.woff') %>" as="font" type="font/woff" crossorigin>
+
+    <link rel="stylesheet" id="bootstrap-css" href="<%= url_for('/css/bootstrap.min.css') %>">
+    <link rel="stylesheet" id="animate-css" href="<%= url_for('/css/animate.css') %>" media="all">
+    <link rel="stylesheet" id="fontello-css" href="<%= url_for('/css/fontello.css') %>">
+    <link rel="stylesheet" id="carousel-css" href="<%= url_for('/css/owl.carousel.css') %>">
+    <link rel="stylesheet" id="Grace-style-css" href="<%= url_for('/css/style.css') %>">
+    <link rel="stylesheet" id="optimize-css" href="<%= url_for('/css/optimize.css') %>">
+    <% if (page.rw_profile) { %><link rel="stylesheet" id="rw-profile-css" href="<%= url_for('/css/rw-profile.css') %>"><% } %>
+    <link rel="stylesheet" id="dark-mode-css" href="<%= url_for('/css/dark-mode.css') %>">
+
+    <%- partial('_partial/analytics') %>
+</head>
+<body class="<%= typeof body_class !== 'undefined' ? body_class : 'off-canvas-nav-left' %>">
+    <%- partial('_partial/header') %>
+    <div id="page-content">

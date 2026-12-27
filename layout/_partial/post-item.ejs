@@ -1,0 +1,39 @@
+<%
+  var cover = post_image(post);
+  var excerptText = post_excerpt(post, theme.excerpt_length || 120);
+  var author = post.author || config.author || '';
+  var cats = post.categories && post.categories.length ? post.categories : null;
+%>
+<div class="ajax-load-con content excerpt-one">
+    <div class="content-box posts-image-box">
+        <div class="posts-default-title">
+            <% if (cats) { %>
+            <div class="post-entry-categories">
+                <% cats.each(function(cat){ %><a href="<%= url_for(cat.path) %>"><%= cat.name %></a><% }); %>
+            </div>
+            <% } %>
+            <h2><a href="<%= url_for(post.path) %>" title="<%= post.title %>"><%= post.title %></a></h2>
+        </div>
+        <% if (cover) { %>
+        <p class="focus">
+            <a href="<%= url_for(post.path) %>" class="thumbnail">
+                <span class="item"><span class="thumb-span<%= post.rw_sideways ? ' rw-thumb-sideways' : '' %>"><img src="<%= cover %>" class="thumb<%= post.rw_sideways ? ' rw-thumb-sideways__img' : '' %>" alt="<%= post.title %>" loading="lazy" decoding="async"></span></span>
+            </a>
+        </p>
+        <% } %>
+        <div class="posts-default-content">
+            <div class="posts-text"><%- excerptText %></div>
+            <div class="posts-default-info">
+                <ul>
+                    <li class="post-author">
+                        <div class="avatar"><img src="<%= url_for(theme.avatar || '/img/admin.png') %>" class="avatar avatar-96 photo" height="96" width="96" alt="<%= author %>" loading="lazy" decoding="async"></div>
+                        <a><%= author %></a>
+                    </li>
+                    <li class="ico-cat"><i class="icon-list-2"></i> <a href="<%= cats ? url_for(cats.first().path) : '#' %>"><%= cats ? cats.first().name : '' %> </a></li>
+                    <li class="ico-time"><i class="icon-clock-1"></i> <%- date(post.date, 'YYYY-MM-DD') %></li>
+                    <li class="ico-like"><i class="icon-heart"></i> <%= post.likes || '999+' %></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

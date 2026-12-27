@@ -1,0 +1,25 @@
+<%- partial('_partial/head', { body_class: 'search-page off-canvas-nav-left' }) %>
+
+    <div class="container">
+        <div class="row">
+            <div class="article col-xs-12 col-sm-8 col-md-8">
+                <div class="breadcrumbs">
+                    <span itemprop="itemListElement"><i class="icon-location-2"></i></span>
+                    <a href="<%= url_for('/') %>" class="crumb">首页</a> &gt; 搜索结果
+                </div>
+                <div class="search-form-box" style="margin-bottom:20px;">
+                    <form class="sidebar-search" method="get" action="<%= url_for('/search/') %>">
+                        <input class="form-search" type="text" name="keywords" id="search-keywords" placeholder="键入搜索关键词" style="width:70%;display:inline-block;">
+                        <button type="submit" id="btn-search" style="display:inline-block;"><i class="icon-search"></i> 搜索</button>
+                    </form>
+                </div>
+                <div class="ajax-load-box posts-con" id="search-result-list">
+                    <div class="wait-tips"><i class="icon-spin6 animate-spin"></i> 正在加载...</div>
+                </div>
+                <div id="no-result" style="display:none;text-align:center;color:#888;margin:40px 0;">未找到相关内容</div>
+            </div>
+            <%- partial('_partial/sidebar') %>
+        </div>
+    </div>
+
+<%- partial('_partial/footer') %>

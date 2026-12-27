@@ -1,0 +1,19 @@
+<%
+  var hot = theme.hot_articles || {};
+%>
+<% if (hot.enable && hot.item) { %>
+<div class="hot-articles">
+    <div class="hots-content">
+        <div class="hots-headline"><%= hot.headline || '公告' %></div>
+        <div class="hots-item">
+            <a href="<%= url_for(hot.item.url) %>">
+                <div class="hots-text"><span><%= theme.logo || config.title %></span></div>
+                <h3><i class="icon-record-outline"></i><span><%= hot.item.title %></span></h3>
+            </a>
+        </div>
+        <% if (hot.titles && hot.titles.length) { hot.titles.forEach(function(t){ %>
+        <div class="hots-title"> <i class="icon-record-outline"></i><a href="<%= url_for(t.url) %>"><%= t.title %></a> </div>
+        <% }); } %>
+    </div>
+</div>
+<% } %>

@@ -1,0 +1,88 @@
+<%
+  function norm(u){ return url_for(u).replace(/index\.html$/, ''); }
+  var currentPath = norm(page.path);
+  function isActive(url){
+    var u = norm(url);
+    if (u === currentPath) return true;
+    if (url !== '/' && u !== '/' && currentPath.indexOf(u) === 0) return true;
+    return false;
+  }
+  var navMenu = theme.menu || [];
+%>
+<div id="header" class="navbar-fixed-top">
+    <div class="container">
+        <h1 class="logo"><a href="<%= url_for('/') %>" title="<%= config.title %>"><%= theme.logo || config.title %></a></h1>
+
+        <div role="navigation" class="site-nav primary-menu">
+            <div class="menu-fix-box">
+                <ul id="menu-navigation" class="menu">
+                    <% navMenu.forEach(function(item){ %>
+                    <li class="menu-item-has-children<%= isActive(item.url) ? ' current-menu-parent' : '' %>">
+                        <a href="<%= url_for(item.url) %>"><%= item.name %></a>
+                        <% if (item.children && item.children.length) { %>
+                        <ul class="sub-menu">
+                            <% item.children.forEach(function(child){ %>
+                            <li><a href="<%= url_for(child.url) %>"><%= child.name %></a></li>
+                            <% }); %>
+                        </ul>
+                        <% } %>
+                    </li>
+                    <% }); %>
+                </ul>
+            </div>
+        </div>
+
+        <div class="right-nav">
+            <button class="js-toggle-theme theme-toggle" type="button" aria-label="切换深色或浅色模式" title="切换深色或浅色模式" aria-pressed="false">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4.2"></circle>
+                    <path d="M12 2.4v2.2M12 19.4v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+                </svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"></path>
+                </svg>
+            </button>
+            <% if (theme.notice && theme.notice.enable && theme.notice.items && theme.notice.items.length) { %>
+            <div class="js-toggle-message">
+                <button id="sitemessage" type="button" aria-haspopup="true" aria-expanded="false"><i class="icon-megaphone"></i></button>
+                <div class="dropdown-menu" role="menu" aria-labelledby="sitemessage">
+                    <ul>
+                        <% theme.notice.items.forEach(function(n, i){ %>
+                        <li<%- i === 0 ? ' class="first"' : '' %>><span class="time"><%= n.date %> </span><a href="<%= url_for(n.url || '#') %>"><%= n.title %></a></li>
+                        <% }); %>
+                    </ul>
+                    <% if (theme.notice.more_url) { %><div class="more-messages"><a href="<%= url_for(theme.notice.more_url) %>"><%= theme.notice.more_text || '更多' %></a></div><% } %>
+                </div>
+            </div>
+            <% } %>
+            <button class="js-toggle-search" type="button" aria-label="搜索"><i class="icon-search"></i></button>
+        </div>
+
+        <%# 移动端汉堡按钮 %>
+        <button class="navbar-toggle burger-menu" type="button" aria-label="菜单">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+    </div>
+
+    <%# 移动端侧边导航 %>
+    <nav class="navbar-collapse">
+        <ul class="navbar-nav">
+            <% navMenu.forEach(function(item){ %>
+            <li class="menu-item-has-children<%= item.children && item.children.length ? ' has-children' : '' %>">
+                <a href="<%= url_for(item.url) %>"><%= item.name %></a>
+                <% if (item.children && item.children.length) { %>
+                <span class="toggle-submenu"></span>
+                <ul class="sub-menu">
+                    <% item.children.forEach(function(child){ %>
+                    <li><a href="<%= url_for(child.url) %>"><%= child.name %></a></li>
+                    <% }); %>
+                </ul>
+                <% } %>
+            </li>
+            <% }); %>
+        </ul>
+    </nav>
+</div>
+<div class="body-overlay"></div>

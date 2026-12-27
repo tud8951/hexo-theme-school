@@ -1,0 +1,23 @@
+<%- partial('_partial/head', { body_class: 'home blog off-canvas-nav-left' }) %>
+
+    <%- partial('_partial/slider') %>
+    <%- partial('_partial/recommend') %>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="row">
+                <div class="article col-xs-12 col-sm-8 col-md-8">
+                    <div class="ajax-load-box posts-con" id="index001">
+                        <% page.posts.each(function(post){ %>
+                        <%- partial('_partial/post-item', { post: post }) %>
+                        <% }); %>
+                    </div>
+                    <div class="clearfix"></div>
+                    <%- partial('_partial/pagination') %>
+                </div>
+                <%- partial('_partial/sidebar') %>
+            </div>
+        </div>
+    </div>
+
+<%- partial('_partial/footer') %>

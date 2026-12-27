@@ -1,0 +1,5 @@
+<% if (theme.load_more !== false && page.total > 1) { %>
+<div id="ajax-load-posts">
+    <a class="button" href="<%= page.next_link ? url_for(page.next_link) : 'javascript:;' %>" data-page="<%= page.current %>" data-total="<%= page.total %>" data-tips="没有数据了">点击加载更多</a>
+</div>
+<% } %>

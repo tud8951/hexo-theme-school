@@ -1,0 +1,21 @@
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+
+# Node.js / Hexo build artifacts
+node_modules/
+public/
+db.json
+.deploy*/
+.hexo/
+_multiconfig.yml
+*.pid
+
+# Logs / local environment
+*.log
+.env
+.env.*
+
+# WorkBuddy project metadata
+.workbuddy/

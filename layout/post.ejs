@@ -1,0 +1,71 @@
+<%- partial('_partial/head', { body_class: 'post-template-default single single-post off-canvas-nav-left' }) %>
+
+    <div class="container">
+        <div class="row">
+            <div class="article col-xs-12 col-sm-8 col-md-8">
+                <div class="post">
+                    <div class="post-title">
+                        <% if (page.categories && page.categories.length) { %>
+                        <div class="post-entry-categories">
+                            <% page.categories.each(function(cat){ %><a href="<%= url_for(cat.path) %>"><%= cat.name %></a><% }); %>
+                        </div>
+                        <% } %>
+                        <h1 class="title"><%= page.title %> </h1>
+                        <div class="post_icon">
+                            <span class="postauthor"><%= page.author || config.author || '' %></span>
+                            <% if (page.categories && page.categories.length) { %>
+                            <span class="postcat"><i class="icon-list-2"></i><a href="<%= url_for(page.categories.first().path) %>"><%= page.categories.first().name %> </a></span>
+                            <% } %>
+                            <span class="postclock"><i class="icon-clock-1"></i> <%- date(page.date, 'YYYY-MM-DD') %> </span>
+                            <span class="postlike"><i class="icon-heart"></i><i class="eyou_arcclick" style="font-style:normal"><%= page.likes || '999+' %></i></span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <%- page.content %>
+                    </div>
+                    <% if (theme.post && theme.post.reward && theme.post.reward.enable) { %>
+                    <a href="javascript:;" class="pay-author" id="show-wechat-modal" title="<%= theme.post.reward.title || '打赏站长' %>">
+                        <i class="icon-dollar"></i><span>打赏</span>
+                    </a>
+                    <div id="wechat-modal">
+                        <div class="modal-content">
+                            <span class="close-btn" id="close-wechat-modal">&times;</span>
+                            <div class="reward-title"><%= theme.post.reward.text || '微信赞赏码' %></div>
+                            <img src="<%= url_for(theme.post.reward.image) %>" alt="<%= theme.post.reward.text || '赞赏码' %>" loading="lazy" decoding="async">
+                            <div class="reward-tips"><%= theme.post.reward.tips || '感谢您的支持！' %></div>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+
+                <div class="posts-cjtz content-cjtz clearfix"></div>
+
+                <div class="next-prev-posts clearfix">
+                    <div class="prev-post">
+                        <% if (page.prev) { var pimg = post_image(page.prev); %>
+                        <a href="<%= url_for(page.prev.path) %>" class="prevv has-background"<% if (pimg) { %> style="background-image: url('<%= pimg %>')"<% } %>>
+                            <span><%= theme.post && theme.post.prev_text || '上一篇' %></span>
+                            <h4><%= page.prev.title %></h4>
+                        </a>
+                        <% } %>
+                    </div>
+                    <div class="next-post">
+                        <% if (page.next) { var nimg = post_image(page.next); %>
+                        <a href="<%= url_for(page.next.path) %>" class="nextv has-background"<% if (nimg) { %> style="background-image: url('<%= nimg %>')"<% } %>>
+                            <span><%= theme.post && theme.post.next_text || '下一篇' %></span>
+                            <h4><%= page.next.title %></h4>
+                        </a>
+                        <% } %>
+                    </div>
+                </div>
+
+                <%- partial('_partial/related') %>
+                <%- partial('_partial/comments') %>
+
+                <div class="clear"></div>
+            </div>
+            <%- partial('_partial/sidebar') %>
+        </div>
+    </div>
+
+<%- partial('_partial/footer') %>

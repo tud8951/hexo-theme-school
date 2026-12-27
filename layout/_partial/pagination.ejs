@@ -1,0 +1,14 @@
+<% if (page.total > 1) { %>
+<div class="navigation pagination" role="navigation" aria-label="文章分页">
+    <%- paginator({
+        prev_text: '上一页',
+        next_text: '下一页',
+        mid_size: 2,
+        end_size: 1,
+        page_class: 'page-numbers',
+        current_class: 'current',
+        prev_class: 'extend prev page-numbers',
+        next_class: 'extend next page-numbers'
+    }) %>
+</div>
+<% } %>

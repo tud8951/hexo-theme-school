@@ -1,0 +1,28 @@
+<%
+  var rec = theme.recommend || {};
+%>
+<% if (rec.enable !== false && rec.items && rec.items.length) { %>
+<div class="recommend-content">
+    <div class="container">
+        <div class="row">
+            <div class="cat">
+                <div class="thumbnail-cat">
+                    <% rec.items.forEach(function(item){ %>
+                    <div class="image">
+                        <div class="index-cat-box" style="background-image:url('<%= url_for(item.image) %>')">
+                            <a class="istop" href="<%= url_for(item.url) %>">
+                                <div class="overlay"></div>
+                                <div class="title">
+                                    <span><%= item.category %> </span>
+                                    <h3><%= item.title %></h3>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<% } %>

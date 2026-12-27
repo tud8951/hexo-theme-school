@@ -1,0 +1,28 @@
+<%
+    var listPosts = (typeof posts !== 'undefined' && posts) ? posts : page.posts;
+-%>
+<%- partial('_partial/head', { body_class: (typeof body_class !== 'undefined' ? body_class : 'archive off-canvas-nav-left') }) %>
+
+    <div class="container">
+        <div class="row">
+            <div class="article col-xs-12 col-sm-8 col-md-8">
+                <div class="breadcrumbs">
+                    <span itemprop="itemListElement"><i class="icon-location-2"></i></span>
+                    <a href="<%= url_for('/') %>" class="crumb">首页</a> &gt; <%= page.title %>
+                </div>
+                <div class="ajax-load-box posts-con" id="list001">
+                    <% listPosts.each(function(post){ %>
+                    <%- partial('_partial/post-item', { post: post }) %>
+                    <% }); %>
+                    <% if (!listPosts.length) { %>
+                    <div class="wait-tips">暂时没有文章</div>
+                    <% } %>
+                </div>
+                <div class="clearfix"></div>
+                <%- partial('_partial/pagination') %>
+            </div>
+            <%- partial('_partial/sidebar') %>
+        </div>
+    </div>
+
+<%- partial('_partial/footer') %>

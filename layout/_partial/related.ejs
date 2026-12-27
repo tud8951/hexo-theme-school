@@ -1,0 +1,26 @@
+<%
+  var relCfg = (theme.post && theme.post.related) || {};
+  if (relCfg.enable) {
+    var count = relCfg.count || 5;
+    var related = related_posts(page, count);
+    if (related.length) {
+%>
+<div class="related-post">
+    <h3><span><%= relCfg.title || '猜你喜欢' %></span></h3>
+    <ul>
+        <% related.forEach(function(p){ var img = post_image(p); %>
+        <li>
+            <div class="item">
+                <a href="<%= url_for(p.path) %>" title="<%= p.title %>">
+                    <div class="overlay"></div>
+                    <% if (img) { %><img class="thumbnail" src="<%= img %>" alt="<%= p.title %>" loading="lazy" decoding="async"><% } %>
+                    <h4><span><%= p.title %></span></h4>
+                </a>
+            </div>
+        </li>
+        <% }); %>
+    </ul>
+</div>
+<%  }
+  }
+%>

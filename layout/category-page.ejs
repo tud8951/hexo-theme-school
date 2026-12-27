@@ -1,0 +1,6 @@
+<%
+    var catName = page.category || page.title;
+    var cat = site.categories.findOne({ name: catName });
+    var listPosts = cat ? cat.posts.sort('-date') : [];
+-%>
+<%- partial('_partial/list-page', { posts: listPosts, body_class: 'archive category category-' + (page.slug || 'list') + ' off-canvas-nav-left' }) %>

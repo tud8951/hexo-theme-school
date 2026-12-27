@@ -1,0 +1,65 @@
+<%
+  var sb = theme.sidebar || {};
+  var music = sb.music || {};
+  var tagWidget = sb.tags || {};
+  var social = sb.social || {};
+%>
+<div class="sidebar col-xs-12 col-sm-4 col-md-4">
+    <% if (music.enable && music.items && music.items.length) { var first = music.items[0]; %>
+    <div class="widget widget_suxingme_postlist">
+        <h3><span><%= music.title || '每日一曲' %></span></h3>
+        <% if (music.tips) { %><a><%- music.tips %></a><% } %>
+        <ul class="recent-posts-widget">
+            <li class="one">
+                <a href="<%= first.url %>" title="<%= first.title %>">
+                    <div class="overlay"></div>
+                    <img class="thumbnail" src="<%= url_for(first.image) %>" alt="<%= first.title %>" loading="lazy" decoding="async">
+                    <div class="title">
+                        <span><%= first.date %></span>
+                        <h4><%= first.title %></h4>
+                    </div>
+                </a>
+            </li>
+            <% music.items.slice(1).forEach(function(m){ %>
+            <li class="others">
+                <div class="image"><a href="<%= m.url %>" title="<%= m.title %>"><img src="<%= url_for(m.image) %>" alt="<%= m.title %>" class="thumbnail" loading="lazy" decoding="async"></a></div>
+                <div class="title">
+                    <h4><a href="<%= m.url %>" title="<%= m.title %>"><%= m.title %></a></h4>
+                    <span><%= m.date %></span>
+                </div>
+            </li>
+            <% }); %>
+        </ul>
+    </div>
+    <% } %>
+
+    <% if (tagWidget.enable && tagWidget.items && tagWidget.items.length) { %>
+    <div class="widget suxingme_tag">
+        <h3><span><%= tagWidget.title || '热门标签' %></span></h3>
+        <div class="widge_tags">
+            <div class="tag-items">
+                <% tagWidget.items.forEach(function(t){ %><a href="<%= url_for(t.url) %>" class="tag-item"><%= t.name %></a><% }); %>
+            </div>
+        </div>
+    </div>
+    <% } %>
+
+    <% if (social.enable && social.items && social.items.length) { %>
+    <div class="widget suxingme_social">
+        <h3><span><%= social.title || '关注我们！' %></span></h3>
+        <div class="attentionus">
+            <ul class="items clearfix">
+                <% social.items.forEach(function(s){ %>
+                <span class="social-widget-link social-link-<%= s.label %>">
+                    <span class="social-widget-link-count">
+                        <% if (s.image) { %><img src="<%= url_for(s.image) %>" alt="<%= s.label %>" style="width:16px;height:16px;vertical-align:middle;margin-right:5px;"><% } else { %><i class="<%= s.icon %>"></i><% } %><%= s.text %>
+                    </span>
+                    <span class="social-widget-link-title"><%= s.label %></span>
+                    <a href="<%= s.url %>" target="_self" rel="nofollow"></a>
+                </span>
+                <% }); %>
+            </ul>
+        </div>
+    </div>
+    <% } %>
+</div>

@@ -1,0 +1,60 @@
+    </div><!-- /#page-content -->
+    <div class="clearfix"></div>
+
+    <div id="footer" class="two-s-footer clearfix">
+        <div class="footer-box">
+            <div class="container">
+                <% if (theme.footer && theme.footer.social && theme.footer.social.length) { %>
+                <div class="social-footer">
+                    <% theme.footer.social.forEach(function(s){ %>
+                    <a href="<%= s.url %>" target="_self" rel="nofollow" title="<%= s.label || '' %>">
+                        <% if (s.image) { %><img src="<%= url_for(s.image) %>" alt="<%= s.label || '' %>"><% } else { %><i class="<%= s.icon %>"></i><% } %>
+                    </a>
+                    <% }); %>
+                </div>
+                <% } %>
+
+                <% if (theme.footer && theme.footer.nav && theme.footer.nav.length) { %>
+                <div class="nav-footer">
+                    <% theme.footer.nav.forEach(function(l){ %><a href="<%= url_for(l.url) %>"><%= l.name %></a><% }); %>
+                </div>
+                <% } %>
+
+                <% if (theme.footer && theme.footer.copyright) { %>
+                <div class="copyright-footer"><p><%= theme.footer.copyright %></p></div>
+                <% } %>
+
+                <% if (theme.footer && theme.footer.links && theme.footer.links.items && theme.footer.links.items.length) { %>
+                <div class="links-footer">
+                    <span><%= theme.footer.links.title || '友情链接：' %></span>
+                    <% theme.footer.links.items.forEach(function(l){ %><a href="<%= l.url %>" target="_self"><%= l.name %></a><% }); %>
+                </div>
+                <% } %>
+            </div>
+        </div>
+    </div>
+
+    <%# 全屏搜索 %>
+    <div class="search-form">
+        <form class="sidebar-search" method="get" action="<%= url_for('/search/') %>">
+            <div class="search-form-inner">
+                <div class="search-form-box">
+                    <input class="form-search" type="text" name="keywords" placeholder="键入搜索关键词">
+                    <button type="submit" id="btn-search"><i class="icon-search"></i></button>
+                </div>
+            </div>
+        </form>
+        <div class="close-search"><span class="close-top"></span><span class="close-bottom"></span></div>
+    </div>
+
+    <script src="<%= url_for('/js/jquery.js') %>"></script>
+    <script src="<%= url_for('/js/owl.carousel.min.js') %>"></script>
+    <script>
+        window.SCHOOL_CONFIG = {
+            root: '<%= config.root %>',
+            lazyload: <%= theme.lazyload !== false %>,
+            backToTop: <%= theme.back_to_top !== false %>,
+            slideStyle: '<%= (theme.slider && theme.slider.enable !== false) ? 'index_slide' : 'index_no_slide' %>'
+        };
+    </script>
+    <script src="<%= url_for('/js/app.js') %>" defer></script>
