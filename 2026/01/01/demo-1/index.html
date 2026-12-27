@@ -1,0 +1,313 @@
+<script>try{localStorage.setItem("school-theme","light")}catch(e){}</script>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, minimal-ui">
+    
+    <title>示例文章 1 - 示例站点</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <meta name="author" content="示例作者">
+    <link rel="icon" href="/hexo-theme-school/img/favicon.ico">
+
+    <script>
+        (function () {
+            var saved = null;
+            try { saved = localStorage.getItem('school-theme'); } catch (e) { /* 忽略存储不可用 */ }
+            var theme = (saved === 'dark' || saved === 'light')
+                ? saved
+                : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    
+    <link rel="preload" href="/hexo-theme-school/font/fontello.woff" as="font" type="font/woff" crossorigin>
+
+    <link rel="stylesheet" id="bootstrap-css" href="/hexo-theme-school/css/bootstrap.min.css">
+    <link rel="stylesheet" id="animate-css" href="/hexo-theme-school/css/animate.css" media="all">
+    <link rel="stylesheet" id="fontello-css" href="/hexo-theme-school/css/fontello.css">
+    <link rel="stylesheet" id="carousel-css" href="/hexo-theme-school/css/owl.carousel.css">
+    <link rel="stylesheet" id="Grace-style-css" href="/hexo-theme-school/css/style.css">
+    <link rel="stylesheet" id="optimize-css" href="/hexo-theme-school/css/optimize.css">
+    
+    <link rel="stylesheet" id="dark-mode-css" href="/hexo-theme-school/css/dark-mode.css">
+
+    
+
+<meta name="generator" content="Hexo 8.1.2"></head>
+<body class="post-template-default single single-post off-canvas-nav-left">
+    
+<div id="header" class="navbar-fixed-top">
+    <div class="container">
+        <h1 class="logo"><a href="/hexo-theme-school/" title="示例站点">示例站点</a></h1>
+
+        <div role="navigation" class="site-nav primary-menu">
+            <div class="menu-fix-box">
+                <ul id="menu-navigation" class="menu">
+                    
+                    <li class="menu-item-has-children">
+                        <a href="/hexo-theme-school/">首页</a>
+                        
+                    </li>
+                    
+                    <li class="menu-item-has-children">
+                        <a href="/hexo-theme-school/renwu/">人物</a>
+                        
+                    </li>
+                    
+                    <li class="menu-item-has-children">
+                        <a href="/hexo-theme-school/active/">活动</a>
+                        
+                    </li>
+                    
+                    <li class="menu-item-has-children">
+                        <a href="/hexo-theme-school/thanks/">致谢人名单</a>
+                        
+                    </li>
+                    
+                    <li class="menu-item-has-children">
+                        <a href="/hexo-theme-school/guanyu/">关于</a>
+                        
+                        <ul class="sub-menu">
+                            
+                            <li><a href="/hexo-theme-school/guanyu/">关于我们</a></li>
+                            
+                            <li><a href="/hexo-theme-school/yinsi/">隐私说明</a></li>
+                            
+                        </ul>
+                        
+                    </li>
+                    
+                    <li class="menu-item-has-children">
+                        <a href="/hexo-theme-school/gg/">公告</a>
+                        
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+
+        <div class="right-nav">
+            <button class="js-toggle-theme theme-toggle" type="button" aria-label="切换深色或浅色模式" title="切换深色或浅色模式" aria-pressed="false">
+                <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="12" r="4.2"></circle>
+                    <path d="M12 2.4v2.2M12 19.4v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+                </svg>
+                <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M20.5 15.2A8.7 8.7 0 0 1 8.8 3.5 8.7 8.7 0 1 0 20.5 15.2Z"></path>
+                </svg>
+            </button>
+            
+            <button class="js-toggle-search" type="button" aria-label="搜索"><i class="icon-search"></i></button>
+        </div>
+
+        
+        <button class="navbar-toggle burger-menu" type="button" aria-label="菜单">
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+        </button>
+    </div>
+
+    
+    <nav class="navbar-collapse">
+        <ul class="navbar-nav">
+            
+            <li class="menu-item-has-children">
+                <a href="/hexo-theme-school/">首页</a>
+                
+            </li>
+            
+            <li class="menu-item-has-children">
+                <a href="/hexo-theme-school/renwu/">人物</a>
+                
+            </li>
+            
+            <li class="menu-item-has-children">
+                <a href="/hexo-theme-school/active/">活动</a>
+                
+            </li>
+            
+            <li class="menu-item-has-children">
+                <a href="/hexo-theme-school/thanks/">致谢人名单</a>
+                
+            </li>
+            
+            <li class="menu-item-has-children has-children">
+                <a href="/hexo-theme-school/guanyu/">关于</a>
+                
+                <span class="toggle-submenu"></span>
+                <ul class="sub-menu">
+                    
+                    <li><a href="/hexo-theme-school/guanyu/">关于我们</a></li>
+                    
+                    <li><a href="/hexo-theme-school/yinsi/">隐私说明</a></li>
+                    
+                </ul>
+                
+            </li>
+            
+            <li class="menu-item-has-children">
+                <a href="/hexo-theme-school/gg/">公告</a>
+                
+            </li>
+            
+        </ul>
+    </nav>
+</div>
+<div class="body-overlay"></div>
+
+    <div id="page-content">
+
+
+    <div class="container">
+        <div class="row">
+            <div class="article col-xs-12 col-sm-8 col-md-8">
+                <div class="post">
+                    <div class="post-title">
+                        
+                        <div class="post-entry-categories">
+                            <a href="/hexo-theme-school/categories/%E6%B4%BB%E5%8A%A8/">活动</a>
+                        </div>
+                        
+                        <h1 class="title">示例文章 1 </h1>
+                        <div class="post_icon">
+                            <span class="postauthor">示例作者</span>
+                            
+                            <span class="postcat"><i class="icon-list-2"></i><a href="/hexo-theme-school/categories/%E6%B4%BB%E5%8A%A8/">活动 </a></span>
+                            
+                            <span class="postclock"><i class="icon-clock-1"></i> 2026-01-01 </span>
+                            <span class="postlike"><i class="icon-heart"></i><i class="eyou_arcclick" style="font-style:normal">999+</i></span>
+                        </div>
+                    </div>
+                    <div class="post-content">
+                        <p>这是一篇用于展示主题效果的示例文章。</p>
+
+                    </div>
+                    
+                </div>
+
+                <div class="posts-cjtz content-cjtz clearfix"></div>
+
+                <div class="next-prev-posts clearfix">
+                    <div class="prev-post">
+                        
+                        <a href="/hexo-theme-school/2026/01/02/demo-2/" class="prevv has-background" style="background-image: url('/hexo-theme-school/img/demo-2.png')">
+                            <span>上一篇</span>
+                            <h4>示例文章 2</h4>
+                        </a>
+                        
+                    </div>
+                    <div class="next-post">
+                        
+                    </div>
+                </div>
+
+                
+<div class="related-post">
+    <h3><span>猜你喜欢</span></h3>
+    <ul>
+        
+        <li>
+            <div class="item">
+                <a href="/hexo-theme-school/2026/01/02/demo-2/" title="示例文章 2">
+                    <div class="overlay"></div>
+                    <img class="thumbnail" src="/hexo-theme-school/img/demo-2.png" alt="示例文章 2" loading="lazy" decoding="async">
+                    <h4><span>示例文章 2</span></h4>
+                </a>
+            </div>
+        </li>
+        
+        <li>
+            <div class="item">
+                <a href="/hexo-theme-school/2026/01/03/demo-3/" title="示例文章 3">
+                    <div class="overlay"></div>
+                    <img class="thumbnail" src="/hexo-theme-school/img/demo-3.png" alt="示例文章 3" loading="lazy" decoding="async">
+                    <h4><span>示例文章 3</span></h4>
+                </a>
+            </div>
+        </li>
+        
+        <li>
+            <div class="item">
+                <a href="/hexo-theme-school/2026/01/04/demo-4/" title="示例文章 4">
+                    <div class="overlay"></div>
+                    <img class="thumbnail" src="/hexo-theme-school/img/demo-4.png" alt="示例文章 4" loading="lazy" decoding="async">
+                    <h4><span>示例文章 4</span></h4>
+                </a>
+            </div>
+        </li>
+        
+    </ul>
+</div>
+
+
+                
+
+
+
+                <div class="clear"></div>
+            </div>
+            
+<div class="sidebar col-xs-12 col-sm-4 col-md-4">
+    
+
+    
+
+    
+</div>
+
+        </div>
+    </div>
+
+    </div><!-- /#page-content -->
+    <div class="clearfix"></div>
+
+    <div id="footer" class="two-s-footer clearfix">
+        <div class="footer-box">
+            <div class="container">
+                
+
+                
+                <div class="nav-footer">
+                    <a href="/hexo-theme-school/">首页</a><a href="/hexo-theme-school/renwu/">人物</a><a href="/hexo-theme-school/thanks/">致谢人名单</a><a href="/hexo-theme-school/guanyu/">关于</a><a href="/hexo-theme-school/gg/">公告</a><a href="/hexo-theme-school/active/">活动</a>
+                </div>
+                
+
+                
+                <div class="copyright-footer"><p>© 2026 示例站点 All Copyright Reserved</p></div>
+                
+
+                
+            </div>
+        </div>
+    </div>
+
+    
+    <div class="search-form">
+        <form class="sidebar-search" method="get" action="/hexo-theme-school/search/">
+            <div class="search-form-inner">
+                <div class="search-form-box">
+                    <input class="form-search" type="text" name="keywords" placeholder="键入搜索关键词">
+                    <button type="submit" id="btn-search"><i class="icon-search"></i></button>
+                </div>
+            </div>
+        </form>
+        <div class="close-search"><span class="close-top"></span><span class="close-bottom"></span></div>
+    </div>
+
+    <script src="/hexo-theme-school/js/jquery.js"></script>
+    <script src="/hexo-theme-school/js/owl.carousel.min.js"></script>
+    <script>
+        window.SCHOOL_CONFIG = {
+            root: '/hexo-theme-school/',
+            lazyload: true,
+            backToTop: true,
+            slideStyle: 'index_slide'
+        };
+    </script>
+    <script src="/hexo-theme-school/js/app.js" defer></script>
+
